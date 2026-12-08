@@ -84,7 +84,8 @@ h1,h2,p{margin:0}.hero h1{font:550 min(9.8vw,16.5vh)/.91 var(--sans);font-size:m
 #desk[data-phase=moving] .slot{pointer-events:none;transition:none}
 @media(hover:hover){#desk[data-phase=choose] .slot:hover .stock{animation:lift .42s ease-out both}}
 @keyframes lift{0%{transform:none}55%{transform:translateY(-15px) scale(1.04,1.012) rotateX(2deg)}100%{transform:translateY(-11px) scale(1.028);box-shadow:0 3px #9a896a,3px 25px 22px #091f1da8}}
-.brief{position:absolute;left:65%;bottom:9%;transform:translateX(-50%);width:min(530px,68%);z-index:5;padding:13px 17px;background:#193c34;border:1px solid #c7b2847a;border-radius:5px}.brief label{display:block;color:#e3d7b7;font-size:10px}
+.brief{position:absolute;left:65%;top:calc(43% + 206px);transform:translateX(-50%);width:min(530px,68%);z-index:5;padding:13px 17px;background:#193c34;border:1px solid #c7b2847a;border-radius:5px}.brief label{display:block;color:#e3d7b7;font-size:10px}
+.brief summary{cursor:pointer;font:500 14px/1.4 var(--sans)}.brief summary span{color:#c6d1bc;font-weight:400}.brief[open] summary{margin-bottom:12px}.brief summary:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 .brief textarea,select{display:block;width:100%;background:#15332f;color:#fff5d9;border:1px solid #b3b29273;padding:6px 8px;border-radius:3px;margin-top:4px;font:14px/1.2 var(--sans)}.brief textarea{resize:vertical;max-height:80px}.controls{margin-top:7px;display:flex;gap:10px}.controls label{flex:1}.brief p{color:#f4b98e}
 
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -100,7 +101,7 @@ h1,h2,p{margin:0}.hero h1{font:550 min(9.8vw,16.5vh)/.91 var(--sans);font-size:m
  .face{padding:10px 8px}.face strong{font-size:clamp(17px,4.7vw,25px)}.query{display:none}.card-id{font-size:6px}.card-id b{font-size:10px}
  #desk[data-phase=selected] .slot{left:50%;top:46%}.slot.front{width:min(43%,207px)}.slot.front .query{display:block;font-size:11px}.slot.front .face{padding-bottom:44px}
  .slot.behind-left{transform:translate(-142%,-43%) rotate(-13deg) scale(.87)}.slot.behind-right{transform:translate(42%,-43%) rotate(13deg) scale(.87)}
- .brief{left:50%;width:85%;bottom:10%}
+ .brief{left:50%;width:85%;top:calc(41% + 195px)}
 }
 @media(max-width:680px) and (orientation:portrait){#desk[data-phase=intro] .figure{width:64%;right:-3%;bottom:0}.hero{bottom:34%;z-index:4}.hero h1{font-size:12.8vw}.signature{right:8%}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;transition-duration:.001ms!important}}

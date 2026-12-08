@@ -33,6 +33,7 @@ function phase(name){
 }
 function clearCards(){
   current=null;
+  brief.open=false;
   for(const slot of deck.children){
     slot.classList.remove("front","behind-left","behind-right","dealt");
     slot.querySelector(".face").inert=false;
@@ -76,10 +77,11 @@ function openDeck(saved=false,animate=true){
 function send(){
   if(current===null||busy)return;
   const question=$("task").value.trim();
-  if(!archive&&!question){$("formerror").textContent="Enter an investigation request."; $("task").focus();return}
+  if(!archive&&!question){brief.open=true;$("formerror").textContent="Enter an investigation request."; $("task").focus();return}
   const rounds=$("rounds").value;
   const limit=rounds==="unlimited"?null:rounds==="custom"?$("custom-rounds").valueAsNumber:Number(rounds);
   if(!archive && limit!==null && (!Number.isSafeInteger(limit)||limit<1)){
+    brief.open=true;
     $("formerror").textContent="Enter a positive whole number of rounds.";
     $("custom-rounds").focus();return;
   }
@@ -125,7 +127,16 @@ $("rounds").onchange=()=>{
 $("enter").onclick=()=>openDeck(false,true);
 $("archive").onclick=()=>{openDeck(true);emit("clear")};
 $("chat-back").onclick=()=>{openDeck(false,false);emit("clear")};
-$("reset").onclick=()=>{++epoch;pendingStart=null;DeckScene.clear();busy=false;archive=false;clearCards();$("task").value=defaultQuestion;$("provider").value="openai";$("rounds").value="5";$("custom-rounds").value="5";$("rounds").onchange();models();$("archive").setAttribute("aria-pressed","false");phase("intro");emit("clear");$("enter").focus()};
+$("reset").onclick=()=>{
+  $("task").value=defaultQuestion;
+  $("provider").value="openai";
+  models();
+  $("rounds").value="5";
+  $("custom-rounds").value="5";
+  $("rounds").onchange();
+  openDeck(false,false);
+  emit("clear");
+};
 window.addEventListener("message",e=>{
   if(e.source!==parent||e.data?.type!=="streamlit:render")return;
   args=e.data.args;

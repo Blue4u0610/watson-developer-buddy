@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Watson · The Investigation Desk</title><link rel="stylesheet" href="desk.css?v=shared-green"><script defer src="motion.js"></script><link rel="stylesheet" href="conversation.css?v=shared-green"><script defer src="portrait.js?v=single-surface-2"></script><script defer src="conversation.js?v=code-first"></script><script defer src="desk.js?v=code-first"></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Watson · The Investigation Desk</title><link rel="stylesheet" href="desk.css?v=optional-settings"><script defer src="motion.js"></script><link rel="stylesheet" href="conversation.css?v=shared-green"><script defer src="portrait.js?v=single-surface-2"></script><script defer src="conversation.js?v=code-first"></script><script defer src="desk.js?v=case-reset"></script></head>
 <body><main id="desk" data-phase="intro">
 <header><div class="identity"><strong>Watson</strong><span class="byline">I test the code. We follow the evidence.</span></div><nav aria-label="Casebook"><button id="archive">Saved runs</button><button id="reset">Reset</button></nav></header>
 <section class="stage" aria-label="Investigation desk">
@@ -15,11 +15,13 @@
 <div class="caseheading"><h2 id="decktitle">The case table.</h2><p id="tabletip">Choose a file to inspect its brief.</p></div>
 <div class="dealer-caption" aria-hidden="true"><span>Dr. J. Watson</span></div>
 <div class="deck" id="deck" role="group" aria-label="Choose a case"></div>
-<div class="brief" id="brief" hidden><label for="task">Investigation request</label><textarea id="task" rows="2" maxlength="2000"></textarea>
+<details class="brief" id="brief" hidden>
+<summary>Customize investigation <span>(optional)</span></summary>
+<label for="task">Investigation request</label><textarea id="task" rows="2" maxlength="2000"></textarea>
 <div class="controls"><label>Provider<select id="provider"></select></label><label>Model<select id="model"></select></label>
 <label>Question rounds<select id="rounds"><option value="5">5 rounds</option><option value="3">3 rounds</option><option value="custom">Custom</option><option value="unlimited">Unlimited</option></select></label>
 <label id="custom-rounds-label" hidden>Number of rounds<input id="custom-rounds" type="number" min="1" step="1" inputmode="numeric" value="5"></label></div>
-<p id="formerror" role="alert"></p></div>
+<p id="formerror" role="alert"></p></details>
 <section id="conversation" aria-label="Case conversation" hidden>
   <section class="transcript">
     <div class="chat-heading"><div><div id="session-kind" class="micro"></div><h2 id="chat-title" tabindex="-1"></h2></div><button id="chat-back" class="return" type="button">← Case table</button></div>
